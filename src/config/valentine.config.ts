@@ -7,22 +7,22 @@
  */
 export const valentineConfig = {
   /** Your name (shown in the final message) */
-  senderName: 'Lara',
+  senderName: 'Emma',
 
   /** The nickname you use for your partner */
-  nickname: 'Mimi',
+  nickname: 'BB',
 
   /** The question asking if you can use the nickname */
-  nicknameQuestion: '¿Te puedo decir {nickname}?',
+  nicknameQuestion: '¿Te puedo decir {bb}?',
 
   /** The final Valentine's message revealed at the end */
-  finalMessage: '¿Quieres celebrar San Valentín conmigo?',
+  finalMessage: '¿Volverias a elegirme?',
 
   /** Details about the date/plan */
-  dateDetails: '14 de febrero 💕',
+  dateDetails: 'Nuestra aventura juntos 💕',
 
   /** Extra details or a sweet message */
-  extraMessage: '¡Prepárate para un día muy especial!',
+  extraMessage: '¡Prepárate para hacer memoria!',
 
   /** Default language: 'es' for Spanish, 'en' for English */
   defaultLanguage: 'es',
