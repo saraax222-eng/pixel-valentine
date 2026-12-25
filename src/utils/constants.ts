@@ -5,6 +5,7 @@ export const SCENES = {
   NAME: 'NameScene',
   STORY: 'StoryScene',
   GAME: 'GameScene',
+  QUIZ: 'QuizScene',
   VICTORY: 'VictoryScene',
 } as const;
 
