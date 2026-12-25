@@ -16,7 +16,7 @@ export const valentineConfig = {
   nicknameQuestion: '¿Te puedo decir {bb}?',
 
   /** The final Valentine's message revealed at the end */
-  finalMessage: '¿Volverias a elegirme?',
+  finalMessage: '¿Volverias a contestarme al instagram?',
 
   /** Details about the date/plan */
   dateDetails: 'Nuestra aventura juntos 💕',
