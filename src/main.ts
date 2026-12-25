@@ -6,6 +6,7 @@ import { MenuScene } from './scenes/MenuScene';
 import { NameScene } from './scenes/NameScene';
 import { StoryScene } from './scenes/StoryScene';
 import { GameScene } from './scenes/GameScene';
+import { QuizScene } from './scenes/QuizScene';
 import { VictoryScene } from './scenes/VictoryScene';
 import { REGISTRY } from './utils/constants';
 
@@ -30,7 +31,7 @@ async function launch() {
         debug: false,
       },
     },
-    scene: [BootScene, MenuScene, NameScene, StoryScene, GameScene, VictoryScene],
+    scene: [BootScene, MenuScene, NameScene, StoryScene, GameScene, QuizScene, VictoryScene],
     render: {
       pixelArt: true,
       antialias: false,
