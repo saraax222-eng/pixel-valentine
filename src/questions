@@ -1,0 +1,36 @@
+
+export interface QuizQuestion {
+  question: string;
+  answers: string[];
+  correctAnswer: number;
+}
+
+export const questions: QuizQuestion[] = [
+  {
+    question: "Cât de mult mă iubești? ❤️",
+    answers: [
+      "Foarte mult ❤️",
+      "Mai mult decât orice 💗",
+      "Infinit ♾️"
+    ],
+    correctAnswer: 2
+  },
+  {
+    question: "Care este amintirea ta preferată cu mine?",
+    answers: [
+      "Prima întâlnire 🥰",
+      "Primul sărut 💋",
+      "Fiecare moment împreună ❤️"
+    ],
+    correctAnswer: 2
+  },
+  {
+    question: "Ce îți dorești pentru noi?",
+    answers: [
+      "Să călătorim ✈️",
+      "Să construim o familie 🏡",
+      "Să fim împreună pentru totdeauna 💍"
+    ],
+    correctAnswer: 2
+  }
+];
