@@ -513,8 +513,8 @@ export class GameScene extends Phaser.Scene {
       this.cameras.main.fadeOut(600, 26, 10, 46);
       this.cameras.main.once('camerafadeoutcomplete', () => {
         if (this.currentLevel >= gameConfig.levels.totalLevels) {
-          // Game won!
-          this.scene.start(SCENES.VICTORY);
+          // After the final level, play the personal quiz before the victory scene.
+          this.scene.start(SCENES.QUIZ);
         } else {
           // Next level story - always show the completion story for current level
           const storyKeys: Record<number, string> = {
