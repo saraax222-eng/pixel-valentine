@@ -103,6 +103,9 @@ export class GameScene extends Phaser.Scene {
     // Create HUD
     this.createHUD();
 
+    // Testing shortcuts are only available with ?test=1 in the page URL.
+    this.createTestPanel();
+
     // Show level intro
     this.showLevelIntro();
 
@@ -532,6 +535,61 @@ export class GameScene extends Phaser.Scene {
         }
       });
     });
+  }
+
+
+  /**
+   * Small in-game testing menu. It is completely hidden during normal play.
+   * Open the page with ?test=1 to jump between levels and end-game scenes.
+   */
+  private createTestPanel(): void {
+    const testingEnabled = new URLSearchParams(window.location.search).get('test') === '1';
+    if (!testingEnabled) return;
+
+    const { width, height } = gameConfig;
+    const panelY = height - 34;
+    const panel = this.add.rectangle(width / 2, panelY, width - 12, 48, 0x160a2b, 0.92)
+      .setScrollFactor(0)
+      .setDepth(500)
+      .setStrokeStyle(1, 0xff6b9d, 0.9);
+
+    this.add.text(10, height - 55, 'MODO TEST', {
+      fontFamily: gameConfig.ui.fontFamily,
+      fontSize: '7px',
+      color: '#ffd700',
+      backgroundColor: '#160a2b',
+      padding: { x: 4, y: 3 },
+    }).setScrollFactor(0).setDepth(501);
+
+    const destinations: { label: string; x: number; action: () => void }[] = [
+      { label: 'NIVEL 1', x: 43, action: () => this.jumpToTestLevel(1) },
+      { label: 'NIVEL 2', x: 121, action: () => this.jumpToTestLevel(2) },
+      { label: 'NIVEL 3', x: 199, action: () => this.jumpToTestLevel(3) },
+      { label: 'QUIZ', x: 277, action: () => this.scene.start(SCENES.QUIZ) },
+      { label: 'FINAL', x: 355, action: () => this.scene.start(SCENES.VICTORY) },
+    ];
+
+    destinations.forEach(({ label, x, action }) => {
+      const button = this.add.rectangle(x, panelY, 70, 27, 0x5b267d)
+        .setScrollFactor(0)
+        .setDepth(502)
+        .setStrokeStyle(1, 0xff6b9d)
+        .setInteractive({ useHandCursor: true });
+      this.add.text(x, panelY, label, {
+        fontFamily: gameConfig.ui.fontFamily,
+        fontSize: '6px',
+        color: '#ffffff',
+      }).setOrigin(0.5).setScrollFactor(0).setDepth(503);
+      button.on('pointerover', () => button.setFillStyle(0x79369e));
+      button.on('pointerout', () => button.setFillStyle(0x5b267d));
+      button.on('pointerup', action);
+    });
+  }
+
+  private jumpToTestLevel(level: number): void {
+    this.registry.set(REGISTRY.LIVES, 3);
+    this.registry.set(REGISTRY.CURRENT_LEVEL, level);
+    this.scene.start(SCENES.GAME, { level });
   }
 
   private createHUD(): void {
